@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME_CAPSULE // TERMINAL_ACCESS</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Retro Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="crt-overlay"></div>
+    <div class="scanline"></div>
+
+    <div class="terminal-container">
+        <!-- Top Bar -->
+        <header class="terminal-header">
+            <div class="header-left">
+                <span class="status-dot"></span>
+                <span class="system-text">SYSTEM_ONLINE</span>
+                <span class="separator">::</span>
+                <span class="system-text">ACCESS_LEVEL_USER</span>
+            </div>
+            <div class="header-right">
+                <span id="clock" class="system-text">00:00:00</span>
+                <button id="btn-settings" class="retro-btn-icon" title="CONFIG">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <!-- Title Section -->
+            <section class="hero-section">
+                <h1 class="glitch-text" data-text="TIME_CAPSULE">TIME_CAPSULE</h1>
+                <div class="subtitle">
+                    <span class="prefix">></span>
+                    <span class="typing-text">INITIALIZING TURKISH_HISTORY_DATABASE...</span>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="view-controls">
+                    <button id="btn-view-grid" class="view-btn active" title="GRID_VIEW">
+                        <i data-lucide="grid"></i>
+                    </button>
+                    <button id="btn-view-map" class="view-btn" title="TACTICAL_MAP">
+                        <i data-lucide="map"></i>
+                    </button>
+                </div>
+
+                <div class="search-wrapper">
+                    <span class="prompt">SEARCH_QUERY:</span>
+                    <input type="search" id="search-input" name="tc_search_query_v1" class="retro-input"
+                        placeholder="ENTER_KEYWORDS..." autocomplete="off" spellcheck="false">
+                    <div class="input-underline"></div>
+                </div>
+
+                <div class="filter-wrapper">
+                    <span class="prompt">FILTER_ERA:</span>
+                    <div id="era-filters" class="retro-filters">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Grid -->
+            <div id="view-container" class="view-container">
+                <div id="moments-grid" class="retro-grid">
+                    <!-- Injected via JS -->
+                    <div class="loading-text">
+                        > ESTABLISHING CONNECTION TO DATA SOURCE...
+                        <span class="cursor">_</span>
+                    </div>
+                </div>
+
+                <div id="moments-map" class="retro-map hidden">
+                    <div class="map-overlay">
+                        <div class="map-grid-lines"></div>
+                        <!-- Simplified Turkey Map SVG Placeholder -->
+                        <svg id="tactical-map" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
+                            <!-- Map paths and pins injected via JS -->
+                        </svg>
+                    </div>
+                    <div class="map-status">
+                        <span>SECTOR: ANATOLIA_PRIME</span>
+                        <span>ZOOM: 100%</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="terminal-footer">
+            <div class="footer-stat">MEMORY: 64K OK</div>
+            <div class="footer-stat">VERSION: 2.0.4-PRO</div>
+            <div class="footer-stat">COPYRIGHT (C) DIGITAL_VISION</div>
+        </footer>
+    </div>
+
+    <!-- Detail Modal (Overlay) -->
+    <div id="detail-modal" class="retro-modal hidden">
+        <div class="modal-frame">
+            <div class="modal-header-bar">
+                <span class="modal-title">FILE_VIEWER.EXE</span>
+                <button id="btn-close-modal" class="close-btn">[X]</button>
+            </div>
+            <div class="modal-content">
+                <div class="data-block">
+                    <div class="label">ERA_CLASSIFICATION</div>
+                    <div id="modal-era" class="value highlight"></div>
+                </div>
+                <div class="data-row">
+                    <div class="data-block half">
+                        <div class="label">TEMPORAL_POINT</div>
+                        <div id="modal-date" class="value"></div>
+                    </div>
+                    <div class="data-block half">
+                        <div class="label">GEO_LOCATION</div>
+                        <div id="modal-location" class="value"></div>
+                    </div>
+                </div>
+
+                <div class="data-block main-event">
+                    <div class="label">EVENT_DESIGNATION</div>
+                    <h2 id="modal-title" class="event-title"></h2>
+                </div>
+
+                <div class="data-block context">
+                    <div class="label">HISTORICAL_CONTEXT_LOG</div>
+                    <p id="modal-description" class="typewriter-text"></p>
+                </div>
+
+                <div class="ai-terminal">
+                    <div class="ai-header">
+                        <span>:: AI_VISUALIZATION_MODULE ::</span>
+                        <div class="ai-tools">
+                            <button id="btn-audio" class="tool-btn" title="AUDIO_SYNTHESIS">
+                                <i data-lucide="volume-2"></i>
+                            </button>
+                            <button id="btn-export" class="tool-btn" title="EXPORT_LOG">
+                                <i data-lucide="download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="audio-visualizer" class="audio-viz hidden">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+
+                    <div id="ai-initial" class="ai-state">
+                        <p>> READY TO GENERATE IMMERSIVE SIMULATION.</p>
+                        <p>> REQUIRES: GOOGLE_GEMINI_API_KEY</p>
+                        <button id="btn-generate" class="retro-btn">
+                            [ EXECUTE_GENERATION ]
+                        </button>
+                        <div id="ai-error" class="error-msg hidden"></div>
+                    </div>
+
+                    <div id="ai-loading" class="ai-state hidden">
+                        <p>> PROCESSING...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="ai-result" class="ai-result hidden">
+                        <div class="narrative-log">
+                            <span class="log-prefix">NARRATIVE_OUTPUT >></span>
+                            <p id="ai-narrative"></p>
+                        </div>
+                        <div class="visual-log">
+                            <span class="log-prefix">VISUAL_PROMPT_OUTPUT >></span>
+                            <p id="ai-prompt"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="retro-modal hidden">
+        <div class="modal-frame small">
+            <div class="modal-header-bar">
+                <span class="modal-title">SYSTEM_CONFIG</span>
+                <button id="btn-close-settings" class="close-btn">[X]</button>
+            </div>
+            <div class="modal-content">
+                <div class="data-block">
+                    <div class="label">VISUAL_THEME_SELECT</div>
+                    <div class="theme-selector">
+                        <button class="theme-btn" data-set-theme="cyan"
+                            style="color: #00ffff; border-color: #00ffff;">CYAN</button>
+                        <button class="theme-btn" data-set-theme="green"
+                            style="color: #00ff41; border-color: #00ff41;">GREEN</button>
+                        <button class="theme-btn" data-set-theme="amber"
+                            style="color: #ffb000; border-color: #ffb000;">AMBER</button>
+                        <button class="theme-btn" data-set-theme="red"
+                            style="color: #ff003c; border-color: #ff003c;">RED</button>
+                        <button class="theme-btn" data-set-theme="white"
+                            style="color: #e0e0e0; border-color: #e0e0e0;">WHITE</button>
+                    </div>
+                </div>
+                <div class="data-block">
+                    <div class="label">API_KEY_INPUT</div>
+                    <input type="password" id="api-key-input" class="retro-input full" placeholder="ENTER_KEY_SEQUENCE">
+                    <p class="info-text">> KEY STORED IN LOCAL SESSION RAM ONLY.</p>
+                </div>
+                <button id="btn-save-settings" class="retro-btn full">
+                    [ SAVE_CONFIGURATION ]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
